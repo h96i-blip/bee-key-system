@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bee | إدارة استلام المفاتيح واشتراكات غسيل السيارات - مسك</title>
+  <title>Bee Systems | إدارة مفاتيح واشتراكات غسيل السيارات</title>
   <style>
     :root {
       --bee-purple: #4A3A8F;
-      --bee-purple-dark: #36296b;
+      --bee-purple-dark: #342768;
       --bee-yellow: #F4E72F;
-      --bee-charcoal: #454444;
-      --bee-gray: #949494;
-      --bg: #f6f5fb;
+      --bee-charcoal: #3f3e46;
+      --bee-gray: #7b788a;
+      --bg: #f5f4fb;
       --card: #ffffff;
-      --border: #e3e0f0;
+      --border: #e2dfef;
       --ok: #15803d;
-      --warn: #b45309;
+      --warn: #a16207;
       --err: #b91c1c;
+      --info: #1d4ed8;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--bee-charcoal); }
@@ -27,52 +28,83 @@
     }
     .brand { display: flex; align-items: center; gap: 12px; }
     .logo-badge {
-      width: 44px; height: 44px; border-radius: 12px; background: var(--bee-yellow);
-      color: var(--bee-purple); display: grid; place-items: center; font-weight: 900; font-size: 18px;
+      width: 46px; height: 46px; border-radius: 12px; background: var(--bee-yellow);
+      color: var(--bee-purple-dark); display: grid; place-items: center; font-weight: 900; font-size: 18px;
     }
-    .brand h1 { margin: 0; font-size: 18px; }
-    .brand p { margin: 2px 0 0; font-size: 12px; opacity: .9; }
-    nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    .brand h1 { margin: 0; font-size: 20px; }
+    .brand p { margin: 3px 0 0; font-size: 13px; color: #f4f2ff; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     nav button {
-      border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.1);
-      color: #fff; padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600;
+      border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.12);
+      color: #fff; padding: 8px 13px; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 13px;
     }
     nav button.active { background: var(--bee-yellow); color: var(--bee-purple-dark); border-color: var(--bee-yellow); }
-    main { max-width: 1120px; margin: 20px auto; padding: 0 16px 40px; }
-    .grid { display: grid; gap: 14px; }
-    .kpis { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-bottom: 16px; }
+    .btn-logout { background: rgba(255,255,255,.18) !important; border-color: var(--bee-yellow) !important; color: var(--bee-yellow) !important; }
+    main { max-width: 1200px; margin: 20px auto; padding: 0 16px 48px; }
+    .login-wrap { max-width: 430px; margin: 56px auto; }
+    .grid { display: grid; gap: 12px; }
+    .kpis { grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); margin-bottom: 16px; }
+    .kpi-card {
+      background: var(--card); border: 2px solid var(--border); border-radius: 14px;
+      padding: 14px 16px; cursor: pointer; transition: .15s ease; text-align: right;
+    }
+    .kpi-card:hover { transform: translateY(-2px); border-color: var(--bee-purple); }
+    .kpi-card.selected { border-color: var(--bee-purple); background: #f3f0fc; box-shadow: 0 0 0 2px rgba(244,231,47,.65); }
+    .kpi-val { font-size: 26px; font-weight: 900; color: var(--bee-purple); margin-top: 4px; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 16px; box-shadow: 0 4px 14px rgba(74,58,143,.05);
+      padding: 18px; box-shadow: 0 4px 14px rgba(74,58,143,.05); margin-bottom: 16px;
     }
-    .kpi-val { font-size: 26px; font-weight: 800; color: var(--bee-purple); margin-top: 6px; }
     .section { display: none; }
     .section.active { display: block; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
     label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
     input, select, textarea {
-      width: 100%; padding: 10px 12px; border: 1px solid #d4d0e6; border-radius: 10px; font-size: 14px;
+      width: 100%; padding: 10px 12px; border: 1px solid #d4d0e6; border-radius: 10px; font-size: 14px; background: #fff;
     }
+    .mode-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .mode-btn {
+      border: 1.5px solid var(--border); background: #f8f7fd; color: var(--bee-purple-dark);
+      padding: 9px 14px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 13px;
+    }
+    .mode-btn.active { background: var(--bee-purple); color: #fff; border-color: var(--bee-purple); }
     .btn {
-      border: none; border-radius: 10px; padding: 10px 16px; font-weight: 700; cursor: pointer;
+      border: none; border-radius: 9px; padding: 8px 13px; font-weight: 700; cursor: pointer; font-size: 13px;
     }
     .btn-primary { background: var(--bee-purple); color: #fff; }
     .btn-yellow { background: var(--bee-yellow); color: var(--bee-purple-dark); }
     .btn-soft { background: #efedf8; color: var(--bee-purple-dark); }
     .btn-ok { background: #dcfce7; color: var(--ok); }
+    .btn-warn { background: #fef3c7; color: var(--warn); }
     .btn-err { background: #fee2e2; color: var(--err); }
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
-    th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: right; }
-    th { background: #f3f1fb; color: var(--bee-purple-dark); }
-    .pill { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; display: inline-block; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: top; }
+    th { background: #f3f1fb; color: var(--bee-purple-dark); white-space: nowrap; }
+    .pill { padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; display: inline-block; white-space: nowrap; }
     .p-wash { background: #fef9c3; color: #854d0e; }
     .p-ready { background: #dcfce7; color: var(--ok); }
-    .p-done { background: #e5e7eb; color: var(--bee-charcoal); }
-    .qr-box { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
-    .row-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-    .muted { color: var(--bee-gray); font-size: 13px; }
-    .alert { margin-top: 10px; padding: 10px 14px; border-radius: 10px; font-size: 13px; display: none; }
-    .alert.show { display: block; background: #ede9fe; color: var(--bee-purple-dark); font-weight: 600; }
+    .p-done { background: #e0e7ff; color: var(--info); }
+    .p-cancel { background: #fee2e2; color: var(--err); }
+    .p-noservice { background: #ffedd5; color: #9a3412; }
+    .p-redo { background: #f3e8ff; color: #6b21a8; }
+    .row-actions { display: flex; flex-wrap: wrap; gap: 5px; min-width: 190px; }
+    .muted { color: var(--bee-gray); font-size: 12px; }
+    .promo-banner {
+      background: #fefce8; border: 1.5px solid var(--bee-yellow); color: var(--bee-purple-dark);
+      padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; margin-bottom: 14px; display: none;
+    }
+    .promo-banner.show { display: block; }
+    .alert { margin-top: 10px; padding: 10px 14px; border-radius: 10px; font-size: 13px; display: none; font-weight: 700; }
+    .alert.show { display: block; background: #ede9fe; color: var(--bee-purple-dark); }
+    .note-input { min-width: 150px; padding: 6px 8px; font-size: 12px; }
+    .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .service-card {
+      border: 1.5px solid var(--border); border-radius: 12px; padding: 12px; cursor: pointer; background: #faf9fe;
+    }
+    .service-card.active { border-color: var(--bee-purple); background: #f2effd; box-shadow: 0 0 0 2px var(--bee-yellow); }
+    .track-result { border: 1.5px solid var(--border); border-radius: 12px; padding: 14px; background: #faf9fe; margin-top: 12px; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
@@ -80,223 +112,480 @@
     <div class="brand">
       <div class="logo-badge">Bee</div>
       <div>
-        <h1>نظام Bee لإدارة استلام المفاتيح والاشتراكات</h1>
-        <p>عرض مسك — غسيل بالبخار وتلميع</p>
+        <h1 id="headerTitle">Bee Systems</h1>
+        <p id="headerPhone">رقم الشركة: 0500000000</p>
       </div>
     </div>
-    <nav id="tabs">
+    <nav id="tabs" class="hidden">
       <button data-tab="dashboard" class="active">لوحة التحكم</button>
-      <button data-tab="records">السجل النشط</button>
-      <button data-tab="qr">الباركود والطلبات</button>
-      <button data-tab="subs">الاشتراكات والباقات</button>
-      <button data-tab="settings">الإعدادات</button>
+      <button data-tab="records">سجل المركبات</button>
+      <button data-tab="subs" class="admin-only">الاشتراكات والباقات</button>
+      <button data-tab="qr">الباركود والتتبع</button>
+      <button data-tab="settings" class="admin-only">الإعدادات</button>
+      <button type="button" class="btn-logout" onclick="logout()">خروج</button>
     </nav>
   </header>
 
   <main>
-    <!-- لوحة التحكم -->
-    <section id="dashboard" class="section active">
-      <div class="grid kpis">
-        <div class="card"><div class="muted">قيد الغسيل</div><div id="kpiWash" class="kpi-val">0</div></div>
-        <div class="card"><div class="muted">جاهز للاستلام</div><div id="kpiReady" class="kpi-val">0</div></div>
-        <div class="card"><div class="muted">تم التسليم</div><div id="kpiDone" class="kpi-val">0</div></div>
-        <div class="card"><div class="muted">طلبات QR معلقة</div><div id="kpiQr" class="kpi-val">0</div></div>
-      </div>
-
+    <!-- شاشة تسجيل الدخول -->
+    <section id="loginScreen" class="login-wrap">
       <div class="card">
-        <h3>تسجيل استلام مفتاح جديد</h3>
-        <form id="recordForm" class="form-grid">
-          <div>
-            <label>نوع العميل</label>
-            <select id="clientType" onchange="onClientTypeChange()">
-              <option value="walkin">عميل عادي</option>
-              <option value="subscriber">مشترك (قائمة الموظفين)</option>
-            </select>
+        <h2 style="margin:0 0 6px; color:var(--bee-purple-dark);">تسجيل الدخول</h2>
+        <p class="muted" style="margin:0 0 14px;">أدخلي بيانات الإدارة أو حساب الموظف للمتابعة.</p>
+        <form onsubmit="event.preventDefault(); login();">
+          <div style="margin-bottom:10px;">
+            <label>اسم المستخدم</label>
+            <input id="loginUser" required placeholder="BeeManagement أو اسم الموظف" />
           </div>
-          <div id="subscriberWrap" style="display:none">
-            <label>اختر المشترك</label>
-            <select id="subscriberSelect" onchange="onSubscriberSelect()"></select>
+          <div style="margin-bottom:12px;">
+            <label>الرمز السري</label>
+            <input id="loginPass" type="password" required placeholder="••••••••" />
           </div>
-          <div><label>اسم العميل</label><input id="name" required placeholder="مثال: سارة" /></div>
-          <div><label>رقم الجوال (واتساب)</label><input id="phone" required placeholder="05xxxxxxxx" /></div>
-          <div><label>رقم اللوحة</label><input id="plate" required placeholder="أ ب ج 1234" /></div>
-          <div>
-            <label>نوع المركبة</label>
-            <select id="vehicleType" onchange="populatePackages()">
-              <option value="sedan">سيدان</option>
-              <option value="suv">جيب / دفع رباعي</option>
-            </select>
-          </div>
-          <div>
-            <label>الباقة / الخدمة</label>
-            <select id="packageSelect" onchange="onPackageSelect()"></select>
-          </div>
-          <div><label>المبلغ (ر.س)</label><input id="amount" type="number" step="0.5" value="30" /></div>
+          <button class="btn btn-primary" style="width:100%; padding:11px;">دخول</button>
+          <div id="loginAlert" class="alert"></div>
         </form>
-        <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn btn-primary" onclick="addRecord()">حفظ واستلام المفتاح</button>
-          <button class="btn btn-soft" onclick="exportCSV()">تصدير CSV (إكسل)</button>
-        </div>
-        <div id="formAlert" class="alert"></div>
       </div>
     </section>
 
-    <!-- السجل النشط -->
-    <section id="records" class="section">
+    <!-- وضع الموظف / باركود طلب استلام مفتاح مركبة -->
+    <section id="employeeQrPortal" class="hidden">
       <div class="card">
-        <h3>سجل المركبات والمفاتيح</h3>
-        <div style="overflow-x:auto">
-          <table>
-            <thead>
-              <tr>
-                <th>الاسم</th><th>الجوال</th><th>اللوحة</th><th>الفئة</th><th>الباقة</th><th>المبلغ</th><th>الحالة</th><th>إجراءات</th>
-              </tr>
-            </thead>
-            <tbody id="recordsBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- الباركود والطلبات -->
-    <section id="qr" class="section">
-      <div class="card qr-box" style="margin-bottom:16px">
-        <img id="qrImg" alt="QR Code" width="160" height="160" style="border:1px solid var(--border);border-radius:12px;padding:6px;background:#fff" />
-        <div style="flex:1;min-width:240px">
-          <h3>رمز QR للموظفين</h3>
-          <p class="muted" id="qrUrlText"></p>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn btn-yellow" onclick="toggleEmployeeForm()">معاينة نموذج الموظف</button>
-            <button class="btn btn-soft" onclick="syncFromCloud()">مزامنة الآن</button>
-          </div>
-        </div>
-      </div>
-
-      <div id="empFormCard" class="card" style="display:none;margin-bottom:16px">
-        <h3>نموذج تسجيل الموظف (محاكاة المسح)</h3>
-        <div class="form-grid">
-          <div><label>الاسم</label><input id="empName" placeholder="اسم الموظف" /></div>
-          <div><label>الجوال</label><input id="empPhone" placeholder="05xxxxxxxx" /></div>
-          <div><label>اللوحة</label><input id="empPlate" placeholder="ر س ط 5678" /></div>
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center;">
           <div>
-            <label>نوع المركبة</label>
-            <select id="empVehicle">
-              <option value="sedan">سيدان</option>
-              <option value="suv">جيب</option>
-            </select>
+            <h2 style="margin:0; color:var(--bee-purple-dark);">طلب استلام مفتاح مركبة</h2>
+            <p class="muted" style="margin:4px 0 0;">اختاري الخدمة المتاحة بالأسعار المحدّثة، ثم أدخلي بيانات المركبة لإصدار رقم الطلب.</p>
+          </div>
+          <span id="qrPromoTag" class="pill p-ready hidden"></span>
+        </div>
+
+        <h4 style="margin:14px 0 8px;">الخدمات والباقات المتاحة</h4>
+        <div style="max-width:220px; margin-bottom:10px;">
+          <label>نوع المركبة</label>
+          <select id="qrVehicleType" onchange="renderQrServices()">
+            <option value="sedan">سيدان</option>
+            <option value="suv">جيب</option>
+          </select>
+        </div>
+        <div id="qrServicesGrid" class="service-grid"></div>
+
+        <form class="form-grid" onsubmit="event.preventDefault(); submitQrRequest();">
+          <div><label>اسم العميل</label><input id="qrName" required placeholder="الاسم" /></div>
+          <div><label>رقم الجوال (واتساب)</label><input id="qrPhone" required placeholder="05xxxxxxxx" /></div>
+          <div><label>رقم اللوحة (أرقام أو حروف)</label><input id="qrPlate" required placeholder="أ ب ج 1234" /></div>
+          <div><label>نوع السيارة</label><input id="qrCarModel" placeholder="مثال: كامري / تاهو" /></div>
+          <div style="grid-column:1 / -1;"><label>ملاحظات</label><input id="qrNotes" placeholder="أي ملاحظات إضافية" /></div>
+          <div style="grid-column:1 / -1;">
+            <button class="btn btn-primary" style="padding:11px 18px;">إرسال طلب استلام المفتاح وإصدار رقم الطلب</button>
+          </div>
+        </form>
+        <div id="qrCreatedBox" class="track-result hidden"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;">تتبع حالة المركبة</h3>
+        <div class="toolbar">
+          <div style="flex:1; min-width:220px;">
+            <label>ابحثي برقم الطلب (مثل BEE-1001) أو رقم اللوحة</label>
+            <input id="trackQuery" placeholder="أدخلي رقم الطلب أو اللوحة..." />
+          </div>
+          <button class="btn btn-yellow" onclick="trackVehicle()">تتبع الآن</button>
+        </div>
+        <div id="trackResult" class="track-result hidden"></div>
+      </div>
+    </section>
+
+    <!-- النظام الكامل بعد تسجيل الدخول -->
+    <div id="appShell" class="hidden">
+      <section id="dashboard" class="section active">
+        <div id="promoBanner" class="promo-banner"></div>
+        <div class="grid kpis">
+          <div class="kpi-card" data-filter="wash" onclick="goFilteredRecords('wash')">
+            <div class="muted">قيد الغسيل</div>
+            <div id="kpiWash" class="kpi-val">0</div>
+          </div>
+          <div class="kpi-card" data-filter="ready" onclick="goFilteredRecords('ready')">
+            <div class="muted">جاهزة للاستلام</div>
+            <div id="kpiReady" class="kpi-val">0</div>
+          </div>
+          <div class="kpi-card" data-filter="done" onclick="goFilteredRecords('done')">
+            <div class="muted">تم التسليم</div>
+            <div id="kpiDone" class="kpi-val">0</div>
+          </div>
+          <div class="kpi-card" data-filter="redo" onclick="goFilteredRecords('redo')">
+            <div class="muted">إعادة خدمة</div>
+            <div id="kpiRedo" class="kpi-val">0</div>
+          </div>
+          <div class="kpi-card" data-filter="closed" onclick="goFilteredRecords('closed')">
+            <div class="muted">ملغي / عدم تقديم</div>
+            <div id="kpiClosed" class="kpi-val">0</div>
           </div>
         </div>
-        <button class="btn btn-primary" style="margin-top:10px" onclick="submitEmployeeRequest()">إرسال الطلب للإدارة</button>
-      </div>
 
-      <div class="card">
-        <h3>طلبات الـ QR الواردة</h3>
-        <div style="overflow-x:auto">
-          <table>
-            <thead><tr><th>الاسم</th><th>الجوال</th><th>اللوحة</th><th>الفئة</th><th>الحالة</th><th>القرار</th></tr></thead>
-            <tbody id="qrBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+        <div class="card">
+          <h3 style="margin-top:0">تسجيل استلام مفتاح جديد</h3>
+          <div class="mode-bar">
+            <button type="button" class="mode-btn active" data-mode="once" onclick="setEntryMode('once')">تقديم خدمة مرة واحدة</button>
+            <button type="button" class="mode-btn" data-mode="sub" onclick="setEntryMode('sub')">الاشتراكات</button>
+            <button type="button" class="mode-btn" data-mode="redo" onclick="setEntryMode('redo')">طلب إعادة الخدمة (مجاني)</button>
+          </div>
 
-    <!-- الاشتراكات والباقات -->
-    <section id="subs" class="section">
-      <div class="card" style="margin-bottom:16px">
-        <h3>قائمة المشتركين الجاهزة</h3>
-        <div style="overflow-x:auto">
-          <table>
-            <thead><tr><th>الاسم</th><th>الجوال</th><th>اللوحة</th><th>الفئة</th><th>الباقة</th><th>المتبقي</th></tr></thead>
-            <tbody id="subsBody"></tbody>
-          </table>
-        </div>
-      </div>
-      <div class="card">
-        <h3>الباقات والخدمات (عرض مسك)</h3>
-        <div style="overflow-x:auto">
-          <table>
-            <thead><tr><th>الخدمة / الباقة</th><th>سعر السيدان</th><th>سعر الجيب</th></tr></thead>
-            <tbody id="pkgBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+          <form id="recordForm" class="form-grid" onsubmit="event.preventDefault(); addRecord();">
+            <div id="subSelectWrap" class="hidden">
+              <label>اختر المشترك</label>
+              <select id="subscriberSelect" onchange="onSubscriberSelect()"></select>
+            </div>
+            <div><label>اسم العميل</label><input id="name" required placeholder="مثال: سارة" /></div>
+            <div><label>رقم الجوال (واتساب)</label><input id="phone" required placeholder="05xxxxxxxx" /></div>
+            <div><label>رقم اللوحة</label><input id="plate" required placeholder="أ ب ج 1234" /></div>
+            <div><label>نوع السيارة</label><input id="carModel" placeholder="مثال: كامري / تاهو" /></div>
+            <div>
+              <label>نوع المركبة</label>
+              <select id="vehicleType" onchange="populatePackages()">
+                <option value="sedan">سيدان</option>
+                <option value="suv">جيب</option>
+              </select>
+            </div>
+            <div>
+              <label id="pkgLabel">الباقة / الخدمة</label>
+              <select id="packageSelect" onchange="onPackageSelect()"></select>
+            </div>
+            <div><label>المبلغ (ر.س)</label><input id="amount" type="number" step="0.5" value="30" /></div>
+            <div id="redoReasonWrap" class="hidden" style="grid-column:1 / -1;">
+              <label>سبب طلب إعادة الخدمة (شكوى العميل)</label>
+              <input id="redoReason" placeholder="مثال: بقاء آثار ماء أو غبار داخلي" />
+            </div>
+            <div style="grid-column:1 / -1;">
+              <label>ملاحظات الاستلام</label>
+              <input id="notes" placeholder="أي ملاحظة إضافية للعميل أو الفريق" />
+            </div>
+          </form>
 
-    <!-- الإعدادات -->
-    <section id="settings" class="section">
-      <div class="card">
-        <h3>إعدادات واتساب والمزامنة السحابية</h3>
-        <div class="form-grid">
+          <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="addRecord()">حفظ وإصدار رقم الطلب</button>
+            <button class="btn btn-soft" onclick="exportRecordsCSV(false)">تصدير سجل اليوم CSV</button>
+          </div>
+          <div id="formAlert" class="alert"></div>
+        </div>
+      </section>
+
+      <section id="records" class="section">
+        <div class="card">
+          <h3 style="margin-top:0">سجل المركبات</h3>
+          <div class="toolbar">
+            <div><label>تصفية بالتاريخ</label><input type="date" id="filterDate" onchange="renderRecords()" /></div>
+            <div>
+              <label>الحالة</label>
+              <select id="filterStatus" onchange="renderRecords()">
+                <option value="all">كل الحالات</option>
+                <option value="wash">قيد الغسيل</option>
+                <option value="ready">جاهزة للاستلام</option>
+                <option value="done">تم التسليم</option>
+                <option value="redo">إعادة خدمة</option>
+                <option value="cancel">ملغي</option>
+                <option value="noservice">عدم تقديم الخدمة</option>
+                <option value="closed">ملغي + عدم تقديم</option>
+              </select>
+            </div>
+            <div style="flex:1; min-width:180px;">
+              <label>بحث (رقم الطلب / اسم / لوحة / جوال)</label>
+              <input id="filterSearch" oninput="renderRecords()" placeholder="BEE-1001 أو لوحة..." />
+            </div>
+            <button class="btn btn-soft" onclick="resetFilters()">كل الأيام</button>
+            <button class="btn btn-yellow" onclick="exportRecordsCSV(true)">سحب السجل كامل إكسل (CSV)</button>
+          </div>
+
+          <div style="overflow-x:auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>رقم الطلب</th><th>العميل / الجوال</th><th>السيارة / اللوحة</th><th>النوع / الباقة</th>
+                  <th>المبلغ</th><th>الوقت والتاريخ</th><th>الحالة</th><th>ملاحظات / السبب</th><th>الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="recordsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="subs" class="section admin-only">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <h3 style="margin:0">قائمة المشتركين بالباقات</h3>
+            <button class="btn btn-yellow" onclick="exportSubscribersCSV()">سحب قائمة المشتركين إكسل (CSV)</button>
+          </div>
+          <div class="form-grid" style="margin-top:12px;">
+            <div><label>اسم المشترك</label><input id="newSubName" /></div>
+            <div><label>الجوال</label><input id="newSubPhone" /></div>
+            <div><label>اللوحة</label><input id="newSubPlate" /></div>
+            <div><label>الفئة</label><select id="newSubVehicle"><option value="sedan">سيدان</option><option value="suv">جيب</option></select></div>
+            <div><label>الباقة</label><select id="newSubPkg"></select></div>
+            <div><label>الغسلات المتبقية</label><input id="newSubRem" type="number" value="4" /></div>
+          </div>
+          <button class="btn btn-primary" style="margin-top:10px" onclick="addSubscriber()">إضافة مشترك</button>
+          <div style="overflow-x:auto; margin-top:10px;">
+            <table>
+              <thead><tr><th>الاسم</th><th>الجوال</th><th>اللوحة</th><th>الفئة</th><th>الباقة</th><th>المتبقي</th></tr></thead>
+              <tbody id="subsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0">الخصم الإضافي المؤقت على الباقات</h3>
+          <div class="form-grid">
+            <div><label>نسبة الخصم (%)</label><input id="promoPercent" type="number" min="0" max="90" step="0.5" /></div>
+            <div><label>من تاريخ</label><input id="promoStart" type="date" /></div>
+            <div><label>إلى تاريخ</label><input id="promoEnd" type="date" /></div>
+          </div>
+          <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-yellow" onclick="savePromo()">تطبيق الخصم المؤقت</button>
+            <button class="btn btn-soft" onclick="clearPromo()">إلغاء الخصم</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0">إدارة الباقات والخدمات (إضافة وتعديل)</h3>
+          <div class="form-grid">
+            <input type="hidden" id="editPkgId" />
+            <div><label>اسم الباقة / الخدمة</label><input id="pkgNameInput" /></div>
+            <div><label>سعر السيدان (ر.س)</label><input id="pkgSedanInput" type="number" step="0.5" /></div>
+            <div><label>سعر الجيب (ر.س)</label><input id="pkgSuvInput" type="number" step="0.5" /></div>
+            <div><label>عدد الغسلات</label><input id="pkgWashesInput" type="number" value="0" /></div>
+          </div>
+          <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="savePackage()">حفظ الباقة</button>
+            <button class="btn btn-soft" onclick="resetPkgForm()">تفريغ</button>
+          </div>
+          <div style="overflow-x:auto; margin-top:10px;">
+            <table>
+              <thead><tr><th>الباقة</th><th>السيدان</th><th>الجيب</th><th>بعد الخصم (س/ج)</th><th>إجراء</th></tr></thead>
+              <tbody id="pkgBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="qr" class="section">
+        <div class="card" style="display:flex; flex-wrap:wrap; gap:18px; align-items:center;">
+          <img id="qrImg" alt="QR" width="150" height="150" style="border:1px solid var(--border);border-radius:12px;padding:6px;background:#fff" />
           <div>
-            <label>نص رسالة الواتساب</label>
-            <input id="waTemplate" value="سيارتك {plate} جاهزة للاستلام من Bee." />
-          </div>
-          <div>
-            <label>رابط Google Apps Script (Web App URL)</label>
-            <input id="gasUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+            <h3 style="margin:0 0 6px">باركود طلب استلام مفتاح مركبة</h3>
+            <p class="muted" id="qrUrlText"></p>
+            <a id="qrOpenLink" class="btn btn-yellow" target="_blank" style="text-decoration:none; display:inline-block;">فتح صفحة الموظف والتتبع</a>
           </div>
         </div>
-        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn btn-primary" onclick="saveSettings()">حفظ الإعدادات</button>
-          <button class="btn btn-err" onclick="clearAllData()">مسح البيانات المحلية</button>
+      </section>
+
+      <section id="settings" class="section admin-only">
+        <div class="card">
+          <h3 style="margin-top:0">إعدادات Bee Systems والمزامنة</h3>
+          <div class="form-grid">
+            <div><label>اسم النظام</label><input id="setTitle" /></div>
+            <div><label>رقم الشركة</label><input id="setPhone" /></div>
+            <div><label>رابط Google Apps Script (للمزامنة والتتبع السحابي)</label><input id="setGasUrl" placeholder="https://script.google.com/macros/s/.../exec" /></div>
+          </div>
+          <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="saveSettings()">حفظ الإعدادات</button>
+            <button class="btn btn-err" onclick="clearRecordsOnly()">مسح السجلات المحلية</button>
+          </div>
         </div>
-      </div>
-    </section>
+
+        <div class="card">
+          <h3 style="margin-top:0">حسابات الموظفين (إضافة وتحديد الرمز)</h3>
+          <div class="form-grid">
+            <div><label>اسم مستخدم الموظف</label><input id="newStaffUser" placeholder="مثال: staff1" /></div>
+            <div><label>الرمز السري للموظف</label><input id="newStaffPass" placeholder="مثال: 5566" /></div>
+          </div>
+          <button class="btn btn-yellow" style="margin-top:10px" onclick="addStaffAccount()">إضافة حساب موظف</button>
+          <div style="overflow-x:auto; margin-top:10px;">
+            <table>
+              <thead><tr><th>اسم المستخدم</th><th>الرمز</th><th>إجراء</th></tr></thead>
+              <tbody id="staffBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <script>
-    const PACKAGES = [
-      { id: 'steam_ext', name: 'بخار - الخارجية', sedan: 30, suv: 35 },
-      { id: 'steam_silver', name: 'بخار - الفضية', sedan: 44, suv: 51.5 },
-      { id: 'steam_gold', name: 'بخار - الذهبية', sedan: 49, suv: 57 },
-      { id: 'steam_plat', name: 'بخار - البلاتينية', sedan: 62, suv: 72.5 },
-      { id: 'sub_4', name: 'اشتراك شهري (4 غسلات)', sedan: 139, suv: 159 },
-      { id: 'sub_8', name: 'اشتراك شهري (8 غسلات)', sedan: 229, suv: 259 },
-      { id: 'misk_3m', name: 'نادي مسك 3 أشهر (12 غسلة)', sedan: 336, suv: 384 },
-      { id: 'misk_6m', name: 'نادي مسك 6 أشهر (24 غسلة)', sedan: 406, suv: 624 },
-      { id: 'polish_full', name: 'تلميع كامل', sedan: 250, suv: 300 }
+    const STORAGE_KEY = 'bee_systems_v3';
+    const DEFAULT_PACKAGES = [
+      { id: 'steam_ext', name: 'بخار - الخارجية', sedan: 30, suv: 35, washes: 0 },
+      { id: 'steam_silver', name: 'بخار - الفضية', sedan: 44, suv: 51.5, washes: 0 },
+      { id: 'steam_gold', name: 'بخار - الذهبية', sedan: 49, suv: 57, washes: 0 },
+      { id: 'steam_plat', name: 'بخار - البلاتينية', sedan: 62, suv: 72.5, washes: 0 },
+      { id: 'sub_4', name: 'اشتراك شهري (4 غسلات)', sedan: 139, suv: 159, washes: 4 },
+      { id: 'sub_8', name: 'اشتراك شهري (8 غسلات)', sedan: 229, suv: 259, washes: 8 },
+      { id: 'misk_3m', name: 'نادي مسك 3 أشهر (12 غسلة)', sedan: 336, suv: 384, washes: 12 },
+      { id: 'misk_6m', name: 'نادي مسك 6 أشهر (24 غسلة)', sedan: 406, suv: 624, washes: 24 },
+      { id: 'polish_full', name: 'تلميع كامل', sedan: 250, suv: 300, washes: 0 }
     ];
 
-    const KEY = 'bee_system_v1';
     const defaultState = {
-      records: [],
-      qrRequests: [],
+      companyTitle: 'Bee Systems',
+      companyPhone: '0500000000',
+      gasUrl: '',
+      adminUser: 'BeeManagement',
+      adminPass: '1324@',
+      staffAccounts: [{ username: 'staff1', password: '1111' }],
+      entryMode: 'once',
+      orderCounter: 1000,
+      promo: { percent: 0, start: '', end: '' },
+      packages: DEFAULT_PACKAGES,
       subscribers: [
-        { id: 's1', name: 'نورة القحطاني', phone: '0501112233', plate: 'ح ط ي 1122', vehicleType: 'sedan', pkg: 'اشتراك شهري (4 غسلات)', remaining: 3 },
-        { id: 's2', name: 'فيصل الدوسري', phone: '0554445566', plate: 'د س م 9087', vehicleType: 'suv', pkg: 'نادي مسك 3 أشهر (12 غسلة)', remaining: 9 }
+        { id: 's1', name: 'نورة القحطاني', phone: '0501112233', plate: 'ح ط ي 1122', vehicleType: 'sedan', pkgName: 'اشتراك شهري (4 غسلات)', remaining: 3 },
+        { id: 's2', name: 'فيصل الدوسري', phone: '0554445566', plate: 'د س م 9087', vehicleType: 'suv', pkgName: 'نادي مسك 3 أشهر (12 غسلة)', remaining: 9 }
       ],
-      waTemplate: 'سيارتك {plate} جاهزة للاستلام من Bee.',
-      gasUrl: ''
+      records: []
     };
 
-    let state = JSON.parse(localStorage.getItem(KEY) || 'null') || defaultState;
-    function saveState() { localStorage.setItem(KEY, JSON.stringify(state)); renderAll(); }
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || defaultState;
+    state.staffAccounts = state.staffAccounts || defaultState.staffAccounts;
+    state.packages = (state.packages && state.packages.length) ? state.packages : DEFAULT_PACKAGES;
 
-    // Tabs
-    document.querySelectorAll('#tabs button').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#tabs button').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(btn.dataset.tab).classList.add('active');
-      });
+    let sessionRole = null; // 'admin' | 'staff' | null
+    let selectedQrPkgId = state.packages[0]?.id || 'steam_ext';
+    const isQrPortalMode = new URLSearchParams(location.search).get('qr') === '1';
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    function nextOrderCode() {
+      state.orderCounter = (Number(state.orderCounter) || 1000) + 1;
+      return `BEE-${state.orderCounter}`;
+    }
+
+    function nowStamp() {
+      const d = new Date();
+      const date = d.toISOString().slice(0, 10);
+      const time = d.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
+      return { date, time, label: `${date} — ${time}` };
+    }
+
+    function isPromoActive() {
+      const { percent, start, end } = state.promo || {};
+      if (!percent || percent <= 0) return false;
+      const today = new Date().toISOString().slice(0, 10);
+      if (start && today < start) return false;
+      if (end && today > end) return false;
+      return true;
+    }
+
+    function calcPrice(basePrice) {
+      const n = Number(basePrice || 0);
+      if (!isPromoActive()) return n;
+      return Number((n * (1 - Number(state.promo.percent) / 100)).toFixed(2));
+    }
+
+    function statusLabel(st) {
+      return {
+        wash: 'قيد الغسيل (لا يمكن الاستلام بعد)',
+        ready: 'جاهزة للاستلام (يمكنك استلام المفتاح)',
+        done: 'تم التسليم',
+        redo: 'إعادة خدمة (مجاني)',
+        cancel: 'ملغي',
+        noservice: 'عدم تقديم الخدمة'
+      }[st] || st;
+    }
+
+    function login() {
+      const u = document.getElementById('loginUser').value.trim();
+      const p = document.getElementById('loginPass').value;
+      const alertEl = document.getElementById('loginAlert');
+      if (u === state.adminUser && p === state.adminPass) {
+        sessionRole = 'admin';
+      } else if (state.staffAccounts.some(s => s.username === u && s.password === p)) {
+        sessionRole = 'staff';
+      } else {
+        alertEl.textContent = 'بيانات الدخول غير صحيحة.';
+        alertEl.classList.add('show');
+        return;
+      }
+      alertEl.classList.remove('show');
+      applyAuthView();
+    }
+
+    function logout() {
+      sessionRole = null;
+      applyAuthView();
+    }
+
+    function applyAuthView() {
+      const loginEl = document.getElementById('loginScreen');
+      const qrEl = document.getElementById('employeeQrPortal');
+      const shellEl = document.getElementById('appShell');
+      const tabsEl = document.getElementById('tabs');
+
+      if (isQrPortalMode) {
+        loginEl.classList.add('hidden');
+        shellEl.classList.add('hidden');
+        tabsEl.classList.add('hidden');
+        qrEl.classList.remove('hidden');
+        renderQrServices();
+        return;
+      }
+
+      qrEl.classList.add('hidden');
+      if (!sessionRole) {
+        loginEl.classList.remove('hidden');
+        shellEl.classList.add('hidden');
+        tabsEl.classList.add('hidden');
+        return;
+      }
+
+      loginEl.classList.add('hidden');
+      shellEl.classList.remove('hidden');
+      tabsEl.classList.remove('hidden');
+      const isAdmin = sessionRole === 'admin';
+      document.querySelectorAll('.admin-only').forEach(el => el.classList.toggle('hidden', !isAdmin));
+      if (!isAdmin) switchTab('dashboard');
+      renderAll();
+    }
+
+    document.querySelectorAll('#tabs button[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
+
+    function switchTab(tab) {
+      document.querySelectorAll('#tabs button[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === tab));
+    }
+
+    function setEntryMode(mode) {
+      state.entryMode = mode;
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+      document.getElementById('subSelectWrap').classList.toggle('hidden', mode !== 'sub');
+      document.getElementById('redoReasonWrap').classList.toggle('hidden', mode !== 'redo');
+      document.getElementById('pkgLabel').textContent = mode === 'redo' ? 'الخدمة المجانية المعادة' : 'الباقة / الخدمة';
+      if (mode === 'sub') onSubscriberSelect();
+      populatePackages();
+      if (mode === 'redo') document.getElementById('amount').value = 0;
+    }
 
     function populatePackages() {
       const vt = document.getElementById('vehicleType').value;
+      const mode = state.entryMode;
+      const list = mode === 'sub'
+        ? state.packages.filter(p => p.washes > 0 || p.name.includes('اشتراك') || p.name.includes('نادي'))
+        : state.packages;
+      const items = list.length ? list : state.packages;
       const sel = document.getElementById('packageSelect');
-      sel.innerHTML = PACKAGES.map(p => `<option value="${p.id}" data-price="${p[vt]}">${p.name} — ${p[vt]} ر.س</option>`).join('');
+      sel.innerHTML = items.map(p => {
+        const price = (mode === 'redo' || mode === 'sub') ? 0 : calcPrice(p[vt]);
+        return `<option value="${p.id}" data-price="${price}">${p.name} — ${price} ر.س</option>`;
+      }).join('');
       onPackageSelect();
     }
+
     function onPackageSelect() {
       const opt = document.getElementById('packageSelect').selectedOptions[0];
       if (opt) document.getElementById('amount').value = opt.dataset.price;
     }
-    function onClientTypeChange() {
-      const isSub = document.getElementById('clientType').value === 'subscriber';
-      document.getElementById('subscriberWrap').style.display = isSub ? 'block' : 'none';
-      if (isSub) onSubscriberSelect();
-    }
+
     function onSubscriberSelect() {
       const sub = state.subscribers.find(s => s.id === document.getElementById('subscriberSelect').value);
       if (!sub) return;
@@ -304,167 +593,387 @@
       document.getElementById('phone').value = sub.phone;
       document.getElementById('plate').value = sub.plate;
       document.getElementById('vehicleType').value = sub.vehicleType;
-      populatePackages();
       document.getElementById('amount').value = 0;
+    }
+
+    function pushToGas(payload) {
+      if (!state.gasUrl) return;
+      fetch(state.gasUrl, { method: 'POST', mode: 'no-cors', body: JSON.stringify(payload) }).catch(() => {});
     }
 
     function addRecord() {
       const name = document.getElementById('name').value.trim();
       const phone = document.getElementById('phone').value.trim();
       const plate = document.getElementById('plate').value.trim();
+      const carModel = document.getElementById('carModel').value.trim() || 'مركبة';
       const vehicleType = document.getElementById('vehicleType').value;
-      const pkg = PACKAGES.find(p => p.id === document.getElementById('packageSelect').value);
+      const pkg = state.packages.find(p => p.id === document.getElementById('packageSelect').value) || state.packages[0];
       const amount = Number(document.getElementById('amount').value || 0);
-      if (!name || !phone || !plate) return showAlert('أكمل الاسم والجوال واللوحة.');
+      const redoReason = document.getElementById('redoReason').value.trim();
+      const notesInput = document.getElementById('notes').value.trim();
+      if (!name || !phone || !plate) return;
 
-      let subNote = '';
-      if (document.getElementById('clientType').value === 'subscriber') {
+      const stamp = nowStamp();
+      let modeLabel = 'مرة واحدة';
+      let status = 'wash';
+      let notes = notesInput;
+      if (state.entryMode === 'sub') {
+        modeLabel = 'اشتراك';
         const sub = state.subscribers.find(s => s.id === document.getElementById('subscriberSelect').value);
-        if (sub) {
-          if (sub.remaining > 0) sub.remaining -= 1;
-          subNote = ` (متبقي ${sub.remaining})`;
-        }
+        if (sub && sub.remaining > 0) sub.remaining -= 1;
+      } else if (state.entryMode === 'redo') {
+        modeLabel = 'إعادة خدمة';
+        status = 'redo';
+        notes = [redoReason ? `سبب الشكوى: ${redoReason}` : '', notesInput].filter(Boolean).join(' | ');
       }
 
-      state.records.unshift({
-        id: Date.now(), name, phone, plate,
+      const rec = {
+        id: Date.now(), orderCode: nextOrderCode(),
+        name, phone, plate, carModel,
         vehicleType: vehicleType === 'sedan' ? 'سيدان' : 'جيب',
-        pkgName: (pkg ? pkg.name : '') + subNote,
-        amount, status: 'wash'
-      });
+        modeLabel, pkgName: pkg ? pkg.name : '', amount,
+        date: stamp.date, receivedAt: stamp.label, readyAt: '', deliveredAt: '',
+        status, notes
+      };
+      state.records.unshift(rec);
+      pushToGas({ action: 'upsert_record', record: rec });
       saveState();
-      showAlert('تم تسجيل الاستلام وتحديث الرصيد بنجاح.');
+      showAlert(`تم الحفظ — رقم الطلب: ${rec.orderCode}`);
     }
 
-    function setStatus(id, status) {
-      const r = state.records.find(x => x.id === id);
-      if (r) { r.status = status; saveState(); }
+    function renderQrServices() {
+      const vt = document.getElementById('qrVehicleType').value;
+      const tag = document.getElementById('qrPromoTag');
+      if (isPromoActive()) {
+        tag.textContent = `خصم مؤقت ${state.promo.percent}% مطبّق`;
+        tag.classList.remove('hidden');
+      } else {
+        tag.classList.add('hidden');
+      }
+      document.getElementById('qrServicesGrid').innerHTML = state.packages.map(p => {
+        const price = calcPrice(p[vt]);
+        const active = p.id === selectedQrPkgId ? 'active' : '';
+        return `<div class="service-card ${active}" onclick="selectedQrPkgId='${p.id}'; renderQrServices();">
+          <strong>${p.name}</strong>
+          <div class="muted" style="margin-top:4px;">${price} ر.س (${vt === 'sedan' ? 'سيدان' : 'جيب'})</div>
+        </div>`;
+      }).join('');
     }
-    function sendWA(id) {
+
+    function submitQrRequest() {
+      const name = document.getElementById('qrName').value.trim();
+      const phone = document.getElementById('qrPhone').value.trim();
+      const plate = document.getElementById('qrPlate').value.trim();
+      const carModel = document.getElementById('qrCarModel').value.trim() || 'مركبة';
+      const vt = document.getElementById('qrVehicleType').value;
+      const pkg = state.packages.find(p => p.id === selectedQrPkgId) || state.packages[0];
+      const stamp = nowStamp();
+
+      const rec = {
+        id: Date.now(), orderCode: nextOrderCode(),
+        name, phone, plate, carModel,
+        vehicleType: vt === 'sedan' ? 'سيدان' : 'جيب',
+        modeLabel: 'طلب QR', pkgName: pkg ? pkg.name : '',
+        amount: pkg ? calcPrice(pkg[vt]) : 0,
+        date: stamp.date, receivedAt: stamp.label, readyAt: '', deliveredAt: '',
+        status: 'wash', notes: document.getElementById('qrNotes').value.trim()
+      };
+      state.records.unshift(rec);
+      pushToGas({ action: 'upsert_record', record: rec });
+      saveState();
+
+      const box = document.getElementById('qrCreatedBox');
+      box.classList.remove('hidden');
+      box.innerHTML = `<strong>تم تسجيل الطلب بنجاح</strong> — رقم الطلب الخاص بك: <span class="pill p-ready">${rec.orderCode}</span><div class="muted" style="margin-top:6px;">احتفظ برقم الطلب أو اللوحة لتتبع حالة المركبة.</div>`;
+    }
+
+    async function trackVehicle() {
+      const q = (document.getElementById('trackQuery').value || '').trim().toLowerCase();
+      if (!q) return;
+      let pool = state.records;
+      if (state.gasUrl) {
+        try {
+          const res = await fetch(`${state.gasUrl}?q=${encodeURIComponent(q)}`);
+          const data = await res.json();
+          if (Array.isArray(data.records) && data.records.length) pool = data.records;
+        } catch (_) {}
+      }
+      const found = pool.find(r => String(r.orderCode || '').toLowerCase() === q || String(r.plate || '').toLowerCase().includes(q));
+      const box = document.getElementById('trackResult');
+      box.classList.remove('hidden');
+      if (!found) {
+        box.innerHTML = 'لم يتم العثور على طلب مطابق لرقم الطلب أو اللوحة.';
+        return;
+      }
+      box.innerHTML = `
+        <div><strong>رقم الطلب:</strong> ${found.orderCode} — <strong>اللوحة:</strong> ${found.plate}</div>
+        <div style="margin-top:6px;"><strong>الحالة:</strong> ${statusLabel(found.status)}</div>
+        ${found.deliveredAt ? `<div style="margin-top:4px; color:var(--ok); font-weight:700;">وقت التسليم: ${found.deliveredAt}</div>` : ''}
+        ${found.readyAt && found.status === 'ready' ? `<div class="muted" style="margin-top:4px;">وقت الجاهزية: ${found.readyAt}</div>` : ''}
+      `;
+    }
+
+    function updateStatus(id, newStatus) {
       const r = state.records.find(x => x.id === id);
       if (!r) return;
-      const cleanPhone = r.phone.replace(/\D/g, '').replace(/^0/, '966');
-      const msg = encodeURIComponent(state.waTemplate.replace('{plate}', r.plate));
-      window.open(`https://wa.me/${cleanPhone}?text=${msg}`, '_blank');
+      const stamp = nowStamp();
+      r.status = newStatus;
+      if (newStatus === 'ready') r.readyAt = stamp.label;
+      if (newStatus === 'done') r.deliveredAt = stamp.label;
+      if (newStatus === 'noservice') {
+        const reason = prompt('سبب عدم تقديم الخدمة:', r.notes || '');
+        if (reason !== null && reason.trim()) r.notes = `عدم تقديم: ${reason.trim()}`;
+      }
+      pushToGas({ action: 'upsert_record', record: r });
+      saveState();
+      if (['ready', 'done', 'cancel', 'noservice'].includes(newStatus)) {
+        if (confirm('فتح رسالة الواتساب المخصصة لهذه الحالة؟')) openWhatsApp(id, newStatus);
+      }
     }
 
-    function toggleEmployeeForm() {
-      const el = document.getElementById('empFormCard');
-      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    function updateNote(id, val) {
+      const r = state.records.find(x => x.id === id);
+      if (r) { r.notes = val; pushToGas({ action: 'upsert_record', record: r }); localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
     }
-    function submitEmployeeRequest() {
-      const name = document.getElementById('empName').value.trim();
-      const phone = document.getElementById('empPhone').value.trim();
-      const plate = document.getElementById('empPlate').value.trim();
-      const vt = document.getElementById('empVehicle').value;
+
+    function openWhatsApp(id, forcedStatus) {
+      const r = state.records.find(x => x.id === id);
+      if (!r) return;
+      const st = forcedStatus || r.status;
+      const cleanPhone = r.phone.replace(/\D/g, '').replace(/^0/, '966');
+      let msg = '';
+      if (st === 'ready') {
+        msg = `مرحباً ${r.name}، سيارتك (${r.carModel} - لوحة ${r.plate} - طلب ${r.orderCode}) جاهزة للاستلام من ${state.companyTitle} ويمكنك استلام المفتاح الآن.`;
+      } else if (st === 'done') {
+        msg = `مرحباً ${r.name}، نؤكد استلامك لمفتاح سيارتك (${r.carModel} - لوحة ${r.plate}) من ${state.companyTitle} (${r.deliveredAt || ''}). شكراً لثقتك بنا.`;
+      } else if (st === 'cancel' || st === 'noservice') {
+        const reasonTxt = r.notes ? ` (${r.notes})` : '';
+        msg = `مرحباً ${r.name}، نعتذر لإبلاغك بأنه تم إلغاء طلب سيارتك (${r.carModel} - لوحة ${r.plate})${reasonTxt}. يسعدنا خدمتك في أي وقت آخر من ${state.companyTitle}.`;
+      } else {
+        msg = `مرحباً ${r.name}، سيارتك (${r.carModel} - لوحة ${r.plate}) قيد الخدمة لدى ${state.companyTitle}.`;
+      }
+      window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function goFilteredRecords(filterKey) {
+      document.getElementById('filterDate').value = '';
+      document.getElementById('filterStatus').value = filterKey;
+      switchTab('records');
+      renderRecords();
+    }
+
+    function resetFilters() {
+      document.getElementById('filterDate').value = '';
+      document.getElementById('filterStatus').value = 'all';
+      document.getElementById('filterSearch').value = '';
+      renderRecords();
+    }
+
+    function renderRecords() {
+      const dateVal = document.getElementById('filterDate').value;
+      const statusVal = document.getElementById('filterStatus').value;
+      const q = (document.getElementById('filterSearch').value || '').trim().toLowerCase();
+      const rows = state.records.filter(r => {
+        if (dateVal && r.date !== dateVal) return false;
+        if (statusVal === 'closed' && !['cancel', 'noservice'].includes(r.status)) return false;
+        if (statusVal !== 'all' && statusVal !== 'closed' && r.status !== statusVal) return false;
+        if (q && !`${r.orderCode} ${r.name} ${r.phone} ${r.plate} ${r.carModel}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      const badge = {
+        wash: '<span class="pill p-wash">قيد الغسيل</span>',
+        ready: '<span class="pill p-ready">جاهزة للاستلام</span>',
+        done: '<span class="pill p-done">تم التسليم</span>',
+        redo: '<span class="pill p-redo">إعادة خدمة</span>',
+        cancel: '<span class="pill p-cancel">ملغي</span>',
+        noservice: '<span class="pill p-noservice">عدم تقديم</span>'
+      };
+      document.getElementById('recordsBody').innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${r.orderCode || '-'}</strong></td>
+          <td><strong>${r.name}</strong><div class="muted">${r.phone}</div></td>
+          <td><strong>${r.carModel}</strong><div class="muted">${r.plate}</div></td>
+          <td>${r.vehicleType} — ${r.modeLabel}<div class="muted">${r.pkgName}</div></td>
+          <td>${r.amount} ر.س</td>
+          <td><div>استلام: ${r.receivedAt}</div>${r.deliveredAt ? `<div class="muted">تسليم: ${r.deliveredAt}</div>` : ''}</td>
+          <td>${badge[r.status] || r.status}</td>
+          <td><input class="note-input" value="${(r.notes || '').replace(/"/g, '&quot;')}" onchange="updateNote(${r.id}, this.value)" /></td>
+          <td class="row-actions">
+            <button class="btn btn-soft" onclick="updateStatus(${r.id},'ready')">جاهزة</button>
+            <button class="btn btn-ok" onclick="updateStatus(${r.id},'done')">تم التسليم</button>
+            <button class="btn btn-warn" onclick="updateStatus(${r.id},'noservice')">عدم تقديم</button>
+            <button class="btn btn-err" onclick="updateStatus(${r.id},'cancel')">إلغاء</button>
+            <button class="btn btn-yellow" onclick="openWhatsApp(${r.id})">واتساب</button>
+          </td>
+        </tr>
+      `).join('') || '<tr><td colspan="9" class="muted">لا توجد سجلات.</td></tr>';
+    }
+
+    function addStaffAccount() {
+      const username = document.getElementById('newStaffUser').value.trim();
+      const password = document.getElementById('newStaffPass').value.trim();
+      if (!username || !password) return;
+      state.staffAccounts.push({ username, password });
+      document.getElementById('newStaffUser').value = '';
+      document.getElementById('newStaffPass').value = '';
+      saveState();
+    }
+
+    function deleteStaffAccount(username) {
+      state.staffAccounts = state.staffAccounts.filter(s => s.username !== username);
+      saveState();
+    }
+
+    function addSubscriber() {
+      const name = document.getElementById('newSubName').value.trim();
+      const phone = document.getElementById('newSubPhone').value.trim();
+      const plate = document.getElementById('newSubPlate').value.trim();
+      const vehicleType = document.getElementById('newSubVehicle').value;
+      const pkg = state.packages.find(p => p.id === document.getElementById('newSubPkg').value);
+      const remaining = Number(document.getElementById('newSubRem').value || 0);
       if (!name || !phone || !plate) return;
-      const req = { id: Date.now(), name, phone, plate, vehicleType: vt === 'sedan' ? 'سيدان' : 'جيب', status: 'pending' };
-      state.qrRequests.unshift(req);
-      if (state.gasUrl) {
-        fetch(state.gasUrl, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ action: 'create', ...req }) });
-      }
-      saveState();
-      alert('تم إرسال الطلب إلى قائمة الانتظار.');
-    }
-    function decideQr(id, accepted) {
-      const idx = state.qrRequests.findIndex(q => q.id === id);
-      if (idx === -1) return;
-      const q = state.qrRequests[idx];
-      if (accepted) {
-        state.records.unshift({
-          id: Date.now(), name: q.name, phone: q.phone, plate: q.plate,
-          vehicleType: q.vehicleType, pkgName: 'طلب QR', amount: 0, status: 'wash'
-        });
-      }
-      state.qrRequests.splice(idx, 1);
+      state.subscribers.push({ id: 's_' + Date.now(), name, phone, plate, vehicleType, pkgName: pkg ? pkg.name : 'اشتراك', remaining });
       saveState();
     }
+
+    function savePackage() {
+      const id = document.getElementById('editPkgId').value;
+      const name = document.getElementById('pkgNameInput').value.trim();
+      const sedan = Number(document.getElementById('pkgSedanInput').value || 0);
+      const suv = Number(document.getElementById('pkgSuvInput').value || 0);
+      const washes = Number(document.getElementById('pkgWashesInput').value || 0);
+      if (!name) return;
+      if (id) {
+        const p = state.packages.find(x => x.id === id);
+        if (p) Object.assign(p, { name, sedan, suv, washes });
+      } else {
+        state.packages.push({ id: 'p_' + Date.now(), name, sedan, suv, washes });
+      }
+      resetPkgForm();
+      saveState();
+    }
+
+    function editPackage(id) {
+      const p = state.packages.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('editPkgId').value = p.id;
+      document.getElementById('pkgNameInput').value = p.name;
+      document.getElementById('pkgSedanInput').value = p.sedan;
+      document.getElementById('pkgSuvInput').value = p.suv;
+      document.getElementById('pkgWashesInput').value = p.washes || 0;
+    }
+
+    function resetPkgForm() {
+      document.getElementById('editPkgId').value = '';
+      document.getElementById('pkgNameInput').value = '';
+      document.getElementById('pkgSedanInput').value = '';
+      document.getElementById('pkgSuvInput').value = '';
+      document.getElementById('pkgWashesInput').value = '0';
+    }
+
+    function savePromo() {
+      state.promo = {
+        percent: Number(document.getElementById('promoPercent').value || 0),
+        start: document.getElementById('promoStart').value,
+        end: document.getElementById('promoEnd').value
+      };
+      saveState();
+    }
+
+    function clearPromo() { state.promo = { percent: 0, start: '', end: '' }; saveState(); }
 
     function saveSettings() {
-      state.waTemplate = document.getElementById('waTemplate').value.trim() || defaultState.waTemplate;
-      state.gasUrl = document.getElementById('gasUrl').value.trim();
+      state.companyTitle = document.getElementById('setTitle').value.trim() || 'Bee Systems';
+      state.companyPhone = document.getElementById('setPhone').value.trim() || '0500000000';
+      state.gasUrl = document.getElementById('setGasUrl').value.trim();
       saveState();
       alert('تم حفظ الإعدادات.');
     }
-    async function syncFromCloud() {
-      if (!state.gasUrl) return alert('أضف رابط Google Apps Script في الإعدادات أولاً.');
-      const res = await fetch(state.gasUrl);
-      const data = await res.json();
-      if (data && Array.isArray(data.requests)) {
-        state.qrRequests = data.requests.filter(r => r.status === 'pending');
-        saveState();
-      }
+
+    function clearRecordsOnly() {
+      if (confirm('مسح السجلات المحلية؟')) { state.records = []; saveState(); }
     }
-    function clearAllData() {
-      if (confirm('تأكيد مسح السجلات والطلبات المحلية؟')) {
-        state.records = []; state.qrRequests = []; saveState();
-      }
-    }
-    function exportCSV() {
-      const rows = [['الاسم','الجوال','اللوحة','الفئة','الباقة','المبلغ','الحالة']]
-        .concat(state.records.map(r => [r.name, r.phone, r.plate, r.vehicleType, r.pkgName, r.amount, r.status]));
-      const csv = '\uFEFF' + rows.map(r => r.join(',')).join('\n');
+
+    function downloadCSV(filename, rows) {
+      const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-      a.download = 'bee-records.csv';
+      a.download = filename;
       a.click();
     }
+
+    function exportRecordsCSV(allDays) {
+      const today = new Date().toISOString().slice(0, 10);
+      const list = allDays ? state.records : state.records.filter(r => r.date === today);
+      const rows = [['رقم الطلب','العميل','الجوال','السيارة','اللوحة','النوع','الباقة','المبلغ','الاستلام','التسليم','الحالة','ملاحظات']]
+        .concat(list.map(r => [r.orderCode, r.name, r.phone, r.carModel, r.plate, r.vehicleType, r.pkgName, r.amount, r.receivedAt, r.deliveredAt, r.status, r.notes]));
+      downloadCSV(allDays ? 'bee-records-all.csv' : `bee-records-${today}.csv`, rows);
+    }
+
+    function exportSubscribersCSV() {
+      const rows = [['الاسم','الجوال','اللوحة','الفئة','الباقة','المتبقي']]
+        .concat(state.subscribers.map(s => [s.name, s.phone, s.plate, s.vehicleType === 'sedan' ? 'سيدان' : 'جيب', s.pkgName, s.remaining]));
+      downloadCSV('bee-subscribers.csv', rows);
+    }
+
     function showAlert(msg) {
       const el = document.getElementById('formAlert');
       el.textContent = msg; el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 3000);
+      setTimeout(() => el.classList.remove('show'), 3500);
     }
 
     function renderAll() {
+      document.getElementById('headerTitle').textContent = state.companyTitle;
+      document.getElementById('headerPhone').textContent = `رقم الشركة: ${state.companyPhone}`;
+      document.getElementById('setTitle').value = state.companyTitle;
+      document.getElementById('setPhone').value = state.companyPhone;
+      document.getElementById('setGasUrl').value = state.gasUrl;
+
+      const banner = document.getElementById('promoBanner');
+      if (isPromoActive()) {
+        banner.textContent = `خصم مؤقت نشط (${state.promo.percent}%) من ${state.promo.start || 'البداية'} إلى ${state.promo.end || 'النهاية'}.`;
+        banner.classList.add('show');
+      } else {
+        banner.classList.remove('show');
+      }
+      document.getElementById('promoPercent').value = state.promo.percent || '';
+      document.getElementById('promoStart').value = state.promo.start || '';
+      document.getElementById('promoEnd').value = state.promo.end || '';
+
       document.getElementById('kpiWash').textContent = state.records.filter(r => r.status === 'wash').length;
       document.getElementById('kpiReady').textContent = state.records.filter(r => r.status === 'ready').length;
       document.getElementById('kpiDone').textContent = state.records.filter(r => r.status === 'done').length;
-      document.getElementById('kpiQr').textContent = state.qrRequests.length;
+      document.getElementById('kpiRedo').textContent = state.records.filter(r => r.status === 'redo').length;
+      document.getElementById('kpiClosed').textContent = state.records.filter(r => ['cancel', 'noservice'].includes(r.status)).length;
 
       document.getElementById('subscriberSelect').innerHTML =
-        state.subscribers.map(s => `<option value="${s.id}">${s.name} — باقي ${s.remaining}</option>`).join('');
+        state.subscribers.map(s => `<option value="${s.id}">${s.name} — باقي ${s.remaining} (${s.plate})</option>`).join('');
+      document.getElementById('newSubPkg').innerHTML =
+        state.packages.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+      document.getElementById('subsBody').innerHTML = state.subscribers.map(s => `
+        <tr><td>${s.name}</td><td>${s.phone}</td><td>${s.plate}</td><td>${s.vehicleType === 'sedan' ? 'سيدان' : 'جيب'}</td><td>${s.pkgName}</td><td>${s.remaining}</td></tr>
+      `).join('');
+      document.getElementById('pkgBody').innerHTML = state.packages.map(p => `
+        <tr><td>${p.name}</td><td>${p.sedan} ر.س</td><td>${p.suv} ر.س</td><td>${calcPrice(p.sedan)} / ${calcPrice(p.suv)} ر.س</td>
+        <td><button class="btn btn-soft" onclick="editPackage('${p.id}')">تعديل</button></td></tr>
+      `).join('');
+      document.getElementById('staffBody').innerHTML = state.staffAccounts.map(s => `
+        <tr><td>${s.username}</td><td>${s.password}</td>
+        <td><button class="btn btn-err" onclick="deleteStaffAccount('${s.username}')">حذف</button></td></tr>
+      `).join('');
 
-      document.getElementById('recordsBody').innerHTML = state.records.map(r => {
-        const badge = r.status === 'wash' ? '<span class="pill p-wash">قيد الغسيل</span>'
-          : r.status === 'ready' ? '<span class="pill p-ready">جاهز للاستلام</span>'
-          : '<span class="pill p-done">تم التسليم</span>';
-        return `<tr>
-          <td>${r.name}</td><td>${r.phone}</td><td>${r.plate}</td><td>${r.vehicleType}</td>
-          <td>${r.pkgName}</td><td>${r.amount}</td><td>${badge}</td>
-          <td class="row-actions">
-            <button class="btn btn-soft" onclick="setStatus(${r.id},'ready')">جاهز</button>
-            <button class="btn btn-ok" onclick="setStatus(${r.id},'done')">تسليم</button>
-            <button class="btn btn-yellow" onclick="sendWA(${r.id})">واتساب</button>
-          </td>
-        </tr>`;
-      }).join('') || '<tr><td colspan="8" class="muted">لا توجد سجلات بعد.</td></tr>';
+      const qrUrl = `${location.origin}${location.pathname}?qr=1`;
+      document.getElementById('qrUrlText').textContent = qrUrl;
+      document.getElementById('qrOpenLink').href = qrUrl;
+      document.getElementById('qrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(qrUrl)}`;
 
-      document.getElementById('qrBody').innerHTML = state.qrRequests.map(q => `<tr>
-        <td>${q.name}</td><td>${q.phone}</td><td>${q.plate}</td><td>${q.vehicleType}</td>
-        <td><span class="pill p-wash">بانتظار المفتاح</span></td>
-        <td class="row-actions">
-          <button class="btn btn-ok" onclick="decideQr(${q.id},true)">تم استلام المفتاح</button>
-          <button class="btn btn-soft" onclick="decideQr(${q.id},false)">رفض</button>
-        </td>
-      </tr>`).join('') || '<tr><td colspan="6" class="muted">لا توجد طلبات معلقة.</td></tr>';
-
-      document.getElementById('subsBody').innerHTML = state.subscribers.map(s => `<tr>
-        <td>${s.name}</td><td>${s.phone}</td><td>${s.plate}</td>
-        <td>${s.vehicleType === 'sedan' ? 'سيدان' : 'جيب'}</td><td>${s.pkg}</td><td>${s.remaining}</td>
-      </tr>`).join('');
-
-      document.getElementById('pkgBody').innerHTML = PACKAGES.map(p => `<tr>
-        <td>${p.name}</td><td>${p.sedan} ر.س</td><td>${p.suv} ر.س</td>
-      </tr>`).join('');
-
-      const pageUrl = `${location.origin}${location.pathname}?qr=1`;
-      document.getElementById('qrUrlText').textContent = pageUrl;
-      document.getElementById('qrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(pageUrl)}`;
-      document.getElementById('waTemplate').value = state.waTemplate;
-      document.getElementById('gasUrl').value = state.gasUrl;
+      populatePackages();
+      renderRecords();
+      if (isQrPortalMode) renderQrServices();
     }
 
-    populatePackages();
+    setEntryMode(state.entryMode || 'once');
+    applyAuthView();
     renderAll();
   </script>
 </body>
